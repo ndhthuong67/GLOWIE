@@ -1,0 +1,209 @@
+================================================================================
+           BÁO CÁO TỔNG HỢP CÁC CHỨC NĂNG CHÍNH THỨC HOẠT ĐỘNG
+                  ỨNG DỤNG LÀM ĐẸP & ĐẶT LỊCH GLOW PRESTIGE
+================================================================================
+
+GIỚI THIỆU TỔNG QUAN:
+GLOW Prestige là nền tảng ứng dụng di động kết nối đa chiều giữa Khách hàng (Customer),
+Chủ cơ sở làm đẹp/Salon (Merchant Partner) và Ban quản trị sàn (Admin). Hệ thống tích 
+hợp Trợ lý ảo AI thông minh, cơ chế Đặt cọc Đảm bảo (Deposit Escrow) chống bùng lịch,
+cùng cơ sở dữ liệu thời gian thực (Google Firebase Cloud Firestore Realtime Sync).
+
+--------------------------------------------------------------------------------
+I. PHÂN HỆ KHÁCH HÀNG (CUSTOMER APP)
+--------------------------------------------------------------------------------
+1. Khám phá & Tìm kiếm Salon:
+   - Dữ liệu thực tế của 11 Salon hàng đầu tại Đà Nẵng (Nails, Hair, Spa/Massage, Skincare, Makeup, Mi...).
+   - Bộ lọc thông minh theo danh mục dịch vụ, salon nổi bật, salon xem nhiều nhất.
+   - Hiển thị đầy đủ thông tin: địa chỉ, khoảng cách, hotline, khung giờ phục vụ, hình ảnh không gian.
+   - Tích hợp xem vị trí bản đồ Google Maps, chỉ đường và nút liên kết mạng xã hội của Salon.
+   - Đánh dấu Salon yêu thích (Favorite) lưu trữ riêng theo từng tài khoản.
+   - Mục "Dịch vụ nổi bật" tại Trang chủ: Khi bấm "Xem tất cả" sẽ chuyển sang Trang Tất cả Dịch vụ Nổi bật với lưới Card dịch vụ đẹp mắt như ở trang chủ, bấm vào dịch vụ bất kỳ để đặt lịch nhanh chóng.
+
+2. Quy trình Đặt lịch hẹn Thông minh:
+   - Giao diện Salon hiển thị danh sách dịch vụ trực quan: Đã loại bỏ hoàn toàn nút đáy "Chọn lịch ngay".
+   - Khách hàng bấm vào nút tròn (+) (hoặc chạm vào thẻ dịch vụ) thì hệ thống mới mở màn hình đặt lịch cho đúng dịch vụ đó.
+   - Chọn ngày hẹn và khung giờ (Time slot) còn trống theo thời gian thực của Salon.
+   - Nhập thông tin người đặt, số điện thoại và ghi chú làm đẹp (yêu cầu màu sơn, loại da...).
+
+3. Cơ chế Đặt cọc Đảm bảo (Deposit Escrow):
+   - Chọn mức đặt cọc (50.000đ - 500.000đ hoặc theo quy định của tiệm) để giữ chỗ uy tín.
+   - Thanh toán trừ trực tiếp từ Ví cọc GLOW hoặc quét mã VietQR tự động (Mock Payment QR).
+   - Xuất vé điện tử đặt hẹn (Booking Ticket #GLOW-xxxx) kèm mã QR xác nhận khi đến tiệm.
+   - Chính sách hoàn cọc minh bạch: Hủy lịch trước thời hạn quy định được hoàn 100% tiền cọc về ví.
+
+4. Quản lý Lịch hẹn & Đánh giá (Review):
+   - Theo dõi trạng thái đơn: Chờ duyệt -> Đã xác nhận -> Hoàn thành -> Đã hủy.
+   - Lọc đơn theo từng trạng thái, hỗ trợ hủy lịch kèm lý do cụ thể.
+   - Đánh giá chất lượng dịch vụ: Chấm điểm 1 - 5 sao, viết nhận xét và gửi phản hồi sau khi hoàn tất.
+
+5. Nhắn tin Realtime (Trò chuyện với Salon):
+   - Kênh chat trực tiếp 1-1 giữa Khách hàng và Chủ tiệm theo thời gian thực.
+   - Hỗ trợ gửi tin nhắn nhanh trao đổi mẫu làm đẹp, tư vấn màu tóc, thay đổi giờ hẹn.
+   - Tab Hoạt động thông báo cập nhật trạng thái đơn hẹn.
+
+6. Ví tiền & Hồ sơ Cá nhân:
+   - Quản lý số dư tiền cọc, xem lịch sử biến động số dư chi tiết.
+   - Nạp tiền vào ví bằng mã QR chuyển khoản ngân hàng chuẩn Napas VietQR.
+   - Cập nhật thông tin cá nhân, đổi mật khẩu và đăng xuất an toàn.
+
+--------------------------------------------------------------------------------
+II. PHÂN HỆ ĐỐI TÁC CỬA HÀNG (MERCHANT PORTAL - 10 PHÂN HỆ CHUẨN)
+--------------------------------------------------------------------------------
+1. Quy trình Thẩm định & Mở Salon (Onboarding Flow):
+   - Đăng ký tài khoản Merchant bằng Gmail & Mật khẩu.
+   - Lần đầu đăng nhập: Tự động khóa các tính năng kinh doanh, đưa vào trang "Quản lý hồ sơ".
+   - Chủ shop nhập đầy đủ: Tên Salon, Chủ tiệm, Hotline, Địa chỉ, Giờ mở cửa, Ảnh đại diện, Chính sách cọc.
+   - Nhấn "Gửi hồ sơ": Trạng thái chuyển thành "Chờ duyệt".
+   - Sau khi Admin duyệt thành công: Hiển thị trạng thái "Đang hoạt động" kèm nút "Bắt đầu mở shop".
+   - Nhấn "Bắt đầu mở shop": Hệ thống chính thức mở khóa toàn bộ 10 phân hệ nghiệp vụ.
+
+2. Bảng điều khiển Merchant Dashboard:
+   - Xem tổng quan doanh thu ngày/tháng, số lượt booking mới, tỷ lệ hoàn thành dịch vụ.
+   - Thống kê sao đánh giá trung bình từ khách hàng.
+   - Phím tắt truy cập nhanh vào 6 module nghiệp vụ quan trọng.
+
+3. Quản lý Đặt lịch (Bookings Management):
+   - Xem toàn bộ danh sách khách đặt chỗ theo ngày và khung giờ.
+   - Thao tác: Duyệt nhận khách, Xác nhận đã đến tiệm, Đánh dấu hoàn tất dịch vụ.
+   - Quyền từ chối đơn hoặc hủy đơn kèm hoàn trả cọc tự động cho khách.
+
+4. Quản lý Danh mục Dịch vụ (Services Management):
+   - Thêm dịch vụ mới, chỉnh sửa tên, phân loại danh mục (Nails, Hair, Spa...).
+   - Thiết lập giá bán, giá khuyến mãi và thời lượng thực hiện (30p, 45p, 60p...).
+   - Ẩn/Hiện dịch vụ tạm thời khi hết thợ hoặc hết nguyên liệu.
+
+5. Quản lý Ca làm việc & Khung giờ (Schedule & Slot Management):
+   - Thiết lập lịch làm việc trong tuần (Thứ 2 đến Chủ nhật) và khung giờ mở/đóng cửa.
+   - Quản lý từng Slot hẹn: Bật/Tắt slot, giới hạn số lượng khách nhận tối đa trên 1 khung giờ.
+   - Chặn nhận khách đột xuất theo từng khung giờ khi thợ bận.
+
+6. Quản lý Đánh giá & Phản hồi Khách (Reviews Management):
+   - Xem toàn bộ đánh giá 1-5 sao và nhận xét thực tế từ khách đã trải nghiệm dịch vụ.
+   - Trả lời phản hồi khách hàng công khai trên hồ sơ tiệm.
+   - Báo cáo đánh giá vi phạm, spam hoặc thông tin sai sự thật lên Ban quản trị.
+
+7. Quản lý Tài chính & Đối soát (Finance Management):
+   - Quản lý Quỹ cọc tạm giữ (Escrow Fund): Tiền cọc của khách đang trong quá trình thực hiện.
+   - Theo dõi Doanh thu đã giải ngân khi dịch vụ hoàn tất.
+   - Lịch sử đối soát giao dịch minh bạch từng mã đơn #GLOW-xxxx.
+
+8. Thiết lập Chính sách Đặt cọc & Hồ sơ Salon:
+   - Cài đặt tỷ lệ cọc tối thiểu (ví dụ: 50.000đ/lượt).
+   - Cài đặt thời hạn cho phép hủy lịch trước giờ hẹn để được hoàn tiền cọc.
+   - Cập nhật thông tin liên hệ, hotline khẩn cấp và thư viện ảnh cửa hàng.
+
+9. Quy trình Tạm ngưng hoạt động / Đóng cửa tiệm (Shop Closure Flow):
+   - Lựa chọn chế độ: Tạm nghỉ vài ngày (chọn khoảng ngày nghỉ) hoặc Đóng tiệm vĩnh viễn.
+   - Tự động kiểm tra danh sách đơn đặt lịch bị ảnh hưởng trong thời gian nghỉ.
+   - Hệ thống tự động xử lý hủy lịch an toàn và hoàn trả 100% tiền cọc về ví khách hàng.
+
+10. Gói Hội viên & Quảng cáo Salon (Membership Plans):
+    - Gói Miễn phí Cơ bản: Vận hành đặt lịch tiêu chuẩn.
+    - Gói VIP Sponsor: Huy hiệu xác thực uy tín, ưu tiên hiển thị top 1 trên trang chủ,
+      hỗ trợ nạp thanh toán qua mã QR tiện lợi.
+
+--------------------------------------------------------------------------------
+III. PHÂN HỆ QUẢN TRỊ VIÊN SÀN (ADMIN PORTAL)
+--------------------------------------------------------------------------------
+1. Tổng quan Doanh số & Giám sát Hệ thống:
+   - Thống kê doanh thu toàn sàn, biểu đồ tăng trưởng theo ngày/tuần.
+   - Kiểm soát tổng tiền ký quỹ tạm giữ (Escrow) đang lưu hành trên sàn.
+   - Theo dõi số lượng đơn đặt chỗ mới, tỷ lệ hoàn tất dịch vụ.
+
+2. Quản lý & Phê duyệt Cơ sở Salon:
+   - Xem danh sách hồ sơ đăng ký mở tiệm mới gửi về.
+   - Kiểm tra thông tin pháp lý, chủ tiệm, địa chỉ, ảnh thực tế cơ sở.
+   - Thao tác: "Phê duyệt" (Cấp quyền hoạt động) hoặc "Từ chối" (Yêu cầu bổ sung thông tin).
+   - Quyền tạm khóa/mở khóa cơ sở salon nếu phát hiện gian lận hoặc vi phạm quy định.
+
+3. Quản lý Người dùng / Khách hàng:
+   - Danh sách tài khoản khách hàng, lịch sử đặt chỗ, tổng chi tiêu.
+   - Quản lý số dư cọc đang nắm giữ, lịch sử hủy lịch.
+   - Khóa tài khoản khách hàng có hành vi quấy rối, bùng lịch nhiều lần.
+
+4. Quản lý Giao dịch & Đối soát Dòng tiền Cọc (Escrow Control):
+   - Xem toàn bộ dòng tiền cọc của sàn, trạng thái: Đã cọc -> Đang giữ -> Đã hoàn / Đã chuyển shop.
+   - Xử lý các tranh chấp, khiếu nại cọc giữa khách và salon.
+
+5. Xử lý Báo cáo Vi phạm & Cài đặt Sàn:
+   - Tiếp nhận và xử lý các báo cáo vi phạm từ khách và chủ salon.
+   - Thiết lập cấu hình hệ thống: Tỷ lệ phí hoa hồng sàn (Commission %), phí gói VIP,
+     quy chuẩn hoàn cọc mặc định.
+
+--------------------------------------------------------------------------------
+IV. TRỢ LÝ ẢO AI GLOW THÔNG MINH (GEMINI RAG SERVICE)
+--------------------------------------------------------------------------------
+1. Nút Chat AI Nổi Linh Hoạt (Draggable Floating Bubble):
+   - Xuất hiện ở góc màn hình dành cho Khách hàng, có thể kéo thả di chuyển tiện lợi.
+   - Nhấn mở popup trò chuyện thông minh không làm ngắt quãng trải nghiệm xem app.
+
+2. Hệ tri thức Salon RAG (Salon Knowledge Base):
+   - Nạp toàn bộ dữ liệu chi tiết của 11 Salon thực tế Đà Nẵng:
+     * Tên tiệm, địa chỉ chính xác, hotline, giờ hoạt động.
+     * Bảng giá các dịch vụ chính (làm móng úp, gội đầu dưỡng sinh, massage trị liệu, peel da...).
+     * Thế mạnh đặc thù, phong cách riêng của từng salon.
+
+3. Khả năng Tư vấn & Điều hướng Đặt lịch Tức thì:
+   - Tự động hiểu ngôn ngữ tự nhiên: hỏi giá tiền, hỏi địa chỉ salon gần nhất, gợi ý salon phù hợp túi tiền.
+   - Trả lời kèm nút bấm trực tiếp: "Xem Salon" hoặc "Đặt Lịch Ngay" dịch vụ được gợi ý.
+   - Khách bấm vào là nhảy thẳng vào màn hình xác nhận đặt lịch mà không cần tự tìm kiếm thủ công.
+
+--------------------------------------------------------------------------------
+V. CƠ CHẾ ĐẶT CỌC & BẢO VỆ GIAO DỊCH (ESCROW DEPOSIT SAFE)
+--------------------------------------------------------------------------------
+1. Giải quyết bài toán "Bùng lịch" ngành làm đẹp:
+   - Khách muốn giữ chỗ khung giờ đẹp bắt buộc phải đặt cọc (50k - 500k).
+   - Salon yên tâm chuẩn bị thợ và vật tư, không lo khách không đến.
+
+2. Bảo vệ quyền lợi Khách hàng:
+   - Tiền cọc được giữ tại Quỹ Ký Quỹ Đảm Bảo (Escrow) của sàn GLOW, chưa chuyển ngay cho salon.
+   - Khách có quyền hủy lịch trước thời hạn quy định để nhận lại 100% tiền cọc về ví tự động.
+   - Nếu Salon hủy lịch hoặc không phục vụ đúng cam kết, tiền cọc hoàn lại ngay lập tức cho khách.
+
+3. Thanh toán phần còn lại tại tiệm:
+   - Khi hoàn thành làm đẹp, khách chỉ cần thanh toán số tiền còn lại sau khi đã trừ đi khoản cọc.
+
+--------------------------------------------------------------------------------
+VI. HẠ TẦNG KỸ THUẬT & CƠ SỞ DỮ LIỆU THỜI GIAN THỰC
+--------------------------------------------------------------------------------
+1. Google Cloud Firebase & Firestore:
+   - Kết nối dự án chính thức: `glow-prestige-89308` qua tệp `google-services.json`.
+   - Bảng `users`: Lưu trữ định danh, email, phân quyền (Customer / Merchant / Admin), trạng thái duyệt.
+   - Bảng `shops`: Đồng bộ thông tin cơ sở salon, danh sách dịch vụ, trạng thái hoạt động theo thời gian thực.
+   - Bảng `bookings`: Lưu đơn đặt lịch, cập nhật realtime trạng thái giữa 3 bên.
+
+2. Thông báo Đẩy Hệ thống (Push Notifications):
+   - Tự động gửi thông báo đến điện thoại Chủ shop ngay khi có khách hàng vừa đặt lịch mới.
+   - Gửi thông báo đến Khách hàng khi đơn hẹn được salon xác nhận hoặc khi hoàn cọc.
+
+3. Cơ chế Lưu trữ Kép An toàn (Persistent Dual-Storage):
+   - Kết hợp Firebase Firestore Cloud + Local Storage (JSON Cache & SharedPreferences).
+   - Đảm bảo app khởi động tức thì, hoạt động trơn tru ngay cả khi mạng yếu hoặc ngoại tuyến.
+
+4. Tiêu chuẩn Lập trình Hiện đại:
+   - Ngôn ngữ: Kotlin, giao diện Declarative Jetpack Compose với Material Design 3.
+   - Kiến trúc: MVVM + Clean Architecture, phân tách rõ ràng UI State, ViewModel, Repository, Domain Policy.
+   - Ứng dụng đầy đủ 4 tính chất Hướng đối tượng OOP (Đóng gói, Kế thừa, Đa hình, Trừu tượng).
+
+--------------------------------------------------------------------------------
+VII. DANH SÁCH TÀI KHOẢN MẪU DÙNG ĐỂ KIỂM THỬ TRÊN APP
+--------------------------------------------------------------------------------
+1. Tài khoản Quản trị viên (Admin):
+   - Email: admin@gmail.com
+   - Mật khẩu: 123456
+   - Vai trò: Toàn quyền duyệt hồ sơ salon, quản lý khách, kiểm soát dòng tiền cọc và vi phạm.
+
+2. Tài khoản Chủ cơ sở Salon (Merchant Partner):
+   - Email: salon@gmail.com (hoặc salon01@gmail.com)
+   - Mật khẩu: 123456
+   - Vai trò: Quản lý salon L’Amour Haute Nail & Lash Lounge, nhận đơn, quản lý thợ và doanh thu.
+
+3. Tài khoản Khách hàng (Customer):
+   - Email: khach@gmail.com (hoặc glowyvietnam@gmail.com)
+   - Mật khẩu: 123456 (hoặc Glowy@123)
+   - Vai trò: Tìm salon, chat AI, đặt lịch hẹn, nạp ví cọc VietQR, viết đánh giá.
+
+================================================================================
+Bản quyền tài liệu thuộc về Dự án Nền tảng Làm đẹp GLOW Prestige.
+================================================================================
